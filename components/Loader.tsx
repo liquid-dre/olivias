@@ -196,7 +196,7 @@ function PizzaScene() {
       <g
         className="ol-draw"
         style={{ "--d": "1.3s" } as React.CSSProperties}
-        transform="translate(640 660)"
+        transform="translate(505 668)"
       >
         <path d="M0 40 L0 -20" pathLength={1} className="p thin" />
         <path
@@ -238,11 +238,74 @@ function PizzaScene() {
         </g>
       </g>
 
+      {/* --- central band motifs: kept inside x≈440-780 so they stay visible
+             on portrait/mobile (where the landscape field is cropped to the
+             middle), framing the centred wordmark top and bottom. --- */}
+
+      {/* whole pizza - top centre */}
+      <g
+        className="ol-draw"
+        style={{ "--d": "0.6s" } as React.CSSProperties}
+        transform="translate(560 128)"
+      >
+        <circle cx="0" cy="0" r="62" pathLength={1} className="p" />
+        <circle cx="0" cy="0" r="49" pathLength={1} className="p" />
+        <g className="ol-fill" style={{ "--d": "1.9s" } as React.CSSProperties}>
+          <circle cx="-24" cy="-14" r="7" className="dot" />
+          <circle cx="18" cy="-22" r="7" className="dot" />
+          <circle cx="26" cy="14" r="7" className="dot" />
+          <circle cx="-12" cy="22" r="6" className="dot" />
+        </g>
+      </g>
+
+      {/* slice - top centre-right */}
+      <g
+        className="ol-draw"
+        style={{ "--d": "0.95s" } as React.CSSProperties}
+        transform="translate(712 212) rotate(-16)"
+      >
+        <path d="M0 -74 L48 44 Q0 66 -48 44 Z" pathLength={1} className="p" />
+        <path d="M-26 24 L26 24" pathLength={1} className="p thin" />
+        <g className="ol-fill" style={{ "--d": "2.05s" } as React.CSSProperties}>
+          <circle cx="-10" cy="2" r="6" className="dot" />
+          <circle cx="14" cy="18" r="6" className="dot" />
+        </g>
+      </g>
+
+      {/* slice - bottom centre */}
+      <g
+        className="ol-draw"
+        style={{ "--d": "1.2s" } as React.CSSProperties}
+        transform="translate(640 700) rotate(150)"
+      >
+        <path d="M0 -66 L44 40 Q0 60 -44 40 Z" pathLength={1} className="p" />
+        <g className="ol-fill" style={{ "--d": "2.1s" } as React.CSSProperties}>
+          <circle cx="-8" cy="0" r="6" className="dot" />
+          <circle cx="12" cy="16" r="6" className="dot" />
+        </g>
+      </g>
+
+      {/* whole pizza - bottom centre-right */}
+      <g
+        className="ol-draw"
+        style={{ "--d": "1.5s" } as React.CSSProperties}
+        transform="translate(752 694)"
+      >
+        <circle cx="0" cy="0" r="56" pathLength={1} className="p" />
+        <circle cx="0" cy="0" r="44" pathLength={1} className="p" />
+        <g className="ol-fill" style={{ "--d": "2.25s" } as React.CSSProperties}>
+          <circle cx="-22" cy="-10" r="6.5" className="dot" />
+          <circle cx="16" cy="-18" r="6.5" className="dot" />
+          <circle cx="20" cy="14" r="6.5" className="dot" />
+          <circle cx="-8" cy="18" r="6" className="dot" />
+        </g>
+      </g>
+
       {/* small drifting flour dots */}
       <g className="ol-fill" style={{ "--d": "1.9s" } as React.CSSProperties}>
-        <circle cx="560" cy="120" r="5" className="dot" />
-        <circle cx="700" cy="200" r="4" className="dot" />
-        <circle cx="500" cy="320" r="4" className="dot" />
+        <circle cx="470" cy="250" r="5" className="dot" />
+        <circle cx="772" cy="430" r="5" className="dot" />
+        <circle cx="690" cy="560" r="4" className="dot" />
       </g>
     </svg>
   );
@@ -330,8 +393,9 @@ function LoaderStyles() {
       .ol-fill{ opacity:0; animation: ol-fade 0.55s ease forwards; animation-delay: var(--d, 1.8s); }
 
       .ol-loader__center{
-        position:relative; z-index:2; text-align:center; padding:0 1.5rem;
-        display:flex; flex-direction:column; align-items:center; gap:0.65rem;
+        position:absolute; inset:0; z-index:2; text-align:center; padding:0 1.5rem;
+        display:flex; flex-direction:column; align-items:center; justify-content:center;
+        gap:0.65rem; pointer-events:none;
       }
       .ol-loader__script{
         font-family: var(--font-script), cursive;
